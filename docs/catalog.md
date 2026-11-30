@@ -12,7 +12,7 @@ v1 索引是最大 1 MiB 的 UTF-8 JSON。Ed25519 签名覆盖域前缀 `serial-
 
 时间使用 `YYYY-MM-DDTHH:mm:ss.SSSZ`。索引发布者确认包的 ID、版本、归档与来源收据后才签发索引。安装时宿主另行校验实际 ZIP 和签名来源，并走独立的执行许可。评分关联公开讨论及采样时点，当前工具读取发布者提供的评分记录。
 
-从独立市场仓库根目录运行以下命令，宿主检出中先进入 `marketplace/`。供宿主发行候选使用时，签发前先核对记录和包路径，使用候选整理要求的 `marketplace-v1.json` 文件名。下面的独立示例使用 `catalog.json`。 [宿主候选整理](https://github.com/YanChao001/serial-workbench/blob/main/docs/development.md#整理市场发布候选)
+从独立市场仓库根目录运行以下命令，宿主检出中先进入 `marketplace/`。供宿主发行候选使用时，签发前先核对记录和包路径。整理工具在同一输入目录读取 `catalog.json`、`catalog.sig` 和宿主来源配置 `marketplace-v1.json`。 [宿主候选整理](https://github.com/YanChao001/serial-workbench/blob/main/docs/development.md#整理市场发布候选)
 
 用仓库外的 Ed25519 私钥文件签发，输出新建的签名文件。
 
