@@ -22,10 +22,10 @@ node scripts/catalog.mjs sign --catalog catalog.json --signature catalog.sig --p
 
 验证后检索。各搜索关键词都要命中。提供协议或运行时参数时，要求版本字段精确匹配。版本按 SemVer 降序，默认筛除预发布版，可用 `--prerelease` 放行。
 
-下列示例使用 Bash。将变量值替换成信任配置中的发行公钥（64 位小写十六进制），并按配置填写目录 ID。
+下列示例使用 Bash。将变量值替换成信任配置中的目录公钥。公钥为 32 字节，用 64 个小写十六进制字符表示。目录 ID 也按同一份信任配置填写。
 
 ```bash
-CATALOG_KEY_HEX='<发行公钥的 64 位小写十六进制值>'
+CATALOG_KEY_HEX='<目录公钥的 64 个小写十六进制字符>'
 node scripts/catalog.mjs search --catalog catalog.json --signature catalog.sig --catalog-id swb.market.catalog --public-key "$CATALOG_KEY_HEX" --host-protocol 0.1 --runtime node-26.13.0 --text statistics > search-result.json &&
   node -e 'const fs = require("node:fs"); const { checkpoint } = JSON.parse(fs.readFileSync("search-result.json", "utf8")); fs.writeFileSync("checkpoint.json", JSON.stringify(checkpoint), "utf8");'
 ```
