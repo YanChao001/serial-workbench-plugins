@@ -8,4 +8,4 @@
 
 main 要求通过 PR、仅 squash 合入，禁止强推和删除。独占开发分支改写前固定远端 SHA，使用精确 lease；共享分支先协调。影响目录实现或验证流程的 PR 等待四平台目录验证通过，验证绑定 PR 的提交。
 
-贡献默认 [Apache-2.0](./LICENSE)，保留 [NOTICE](./NOTICE) 和第三方归属。文档维护见[索引](./docs/README.md)。
+贡献默认 [Apache-2.0](./LICENSE)，保留 [NOTICE](./NOTICE) 和第三方归属。
